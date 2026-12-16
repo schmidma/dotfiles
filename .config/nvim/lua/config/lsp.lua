@@ -52,9 +52,11 @@ vim.lsp.config("basedpyright", {
 
 vim.lsp.enable({
 	"lua_ls",
+	"gopls",
 	"rust_analyzer",
 	"basedpyright",
 	"ruff",
 	"texlab",
-	"harper_ls",
+	-- "harper_ls",
+	"tinymist",
 })
