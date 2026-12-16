@@ -18,25 +18,57 @@ vim.api.nvim_create_autocmd("User", {
 	end,
 })
 
+local setup_started = false
+local pending_actions = {}
+
+local function run_pending_actions()
+	local actions = pending_actions
+	pending_actions = {}
+
+	vim.schedule(function()
+		for _, action in ipairs(actions) do
+			action()
+		end
+	end)
+end
+
+local function with_copilot(action)
+	if require("copilot.client").initialized then
+		action()
+		return
+	end
+
+	table.insert(pending_actions, action)
+	if setup_started then
+		return
+	end
+
+	setup_started = true
+	require("copilot.client.config").add_callback(run_pending_actions)
+	require("copilot").setup({
+		panel = { enabled = false },
+		suggestion = {
+			auto_trigger = false,
+			trigger_on_accept = false,
+			keymap = {
+				next = false,
+				prev = false,
+				accept = keys.completion.copilot_accept,
+			},
+		},
+	})
+end
+
 keys.map("i", keys.completion.copilot_next, function()
 	require("blink.cmp").hide()
-	require("copilot.suggestion").next()
+	with_copilot(function()
+		require("copilot.suggestion").next()
+	end)
 end, { desc = "Next Copilot suggestion" })
 
 keys.map("i", keys.completion.copilot_prev, function()
 	require("blink.cmp").hide()
-	require("copilot.suggestion").prev()
+	with_copilot(function()
+		require("copilot.suggestion").prev()
+	end)
 end, { desc = "Previous Copilot suggestion" })
-
-require("copilot").setup({
-	panel = { enabled = false },
-	suggestion = {
-		auto_trigger = false,
-		trigger_on_accept = false,
-		keymap = {
-			next = false,
-			prev = false,
-			accept = keys.completion.copilot_accept,
-		},
-	},
-})
