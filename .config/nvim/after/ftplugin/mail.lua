@@ -1,0 +1,5 @@
+local polish = require("config.mail-polish")
+local buf = vim.api.nvim_get_current_buf()
+polish.attach(buf)
+vim.b[buf].undo_ftplugin = (vim.b[buf].undo_ftplugin or "")
+	.. string.format([[ | call luaeval("require('config.mail-polish').detach(_A)", %d)]], buf)
