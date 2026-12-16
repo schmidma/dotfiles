@@ -39,4 +39,22 @@ keys.map("n", keys.diagnostics.line, function()
 	})
 end, { desc = "Line diagnostics" })
 
-vim.lsp.enable({ "lua_ls", "rust_analyzer", "ty", "ruff", "texlab", "harper_ls" })
+-- Use a quieter Python default; explicit project type-checking settings take precedence.
+vim.lsp.config("basedpyright", {
+	settings = {
+		basedpyright = {
+			analysis = {
+				typeCheckingMode = "standard",
+			},
+		},
+	},
+})
+
+vim.lsp.enable({
+	"lua_ls",
+	"rust_analyzer",
+	"basedpyright",
+	"ruff",
+	"texlab",
+	"harper_ls",
+})
