@@ -18,7 +18,7 @@ vim.pack.add({
 	{ src = gh("nvim-mini/mini.indentscope") },
 	{ src = gh("nvim-mini/mini.files") },
 	{ src = gh("folke/flash.nvim") },
-	{ src = gh("saghen/blink.cmp"), version = "v1" },
+	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
 	{ src = gh("zbirenbaum/copilot.lua") },
 	{ src = gh("stevearc/conform.nvim") },
 	{ src = gh("RRethy/vim-illuminate") },

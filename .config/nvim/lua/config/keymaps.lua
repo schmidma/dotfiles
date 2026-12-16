@@ -20,7 +20,6 @@ map("n", "n", "nzzzv", { desc = "Next search result" })
 map("n", "N", "Nzzzv", { desc = "Previous search result" })
 map("x", "p", "P", { desc = "Paste without yanking replaced text" })
 map("x", "P", "p", { desc = "Paste with yanking replaced text" })
-map("n", "Q", "<nop>", { desc = "Disable Ex mode" })
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 map("n", keys.write, vim.cmd.write, { desc = "Write buffer" })
